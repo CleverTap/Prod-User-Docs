@@ -154,7 +154,7 @@ Yes, you can query up to three levels in supported segmentation workflows.
 
 ### What happens if I exceed the payload size or nesting limits?
 
-CleverTap drops extra elements or returns an error if a payload exceeds size or maximum nesting limits.(@meenakshi, can we mention the error number here?)
+CleverTap drops extra elements or returns an error if a payload exceeds size or maximum nesting limits.
 
 ### Are Nested Objects included in exports?
 

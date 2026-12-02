@@ -20,7 +20,7 @@ For more information on how to integrate CleverTap MCP, refer to [CleverTap MCP 
 <Callout icon="far fa-circle-info" theme="info">
   ### Note
 
-  MCP is currently in Beta. Starting 15 December 2026, MCP will be available only on Core, Pro, and Ultimate plans. If you’re on a different plan, contact your your Account Manager to discuss your options for continued access.
+  MCP is currently in Beta. Starting 31 December 2026, MCP will be available only on Core, Pro, and Ultimate plans. If you’re on a different plan, contact your your Account Manager to discuss your options for continued access.
 </Callout>
 
 The following table lists the categories and the tools within each category. You don't need to type tool names. Describe what you want, and your AI client picks the tool:

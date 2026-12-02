@@ -16,7 +16,7 @@ CleverTap MCP (Model Context Protocol) connects CleverTap directly to AI clients
 <Callout icon="far fa-circle-info" theme="info">
   ### Note
 
-  MCP is currently in Beta. Starting 15 December 2026, MCP will be available only on Core, Pro, and Ultimate plans. If you’re on a different plan, contact your account manager to discuss your options for continued access.
+  MCP is currently in Beta. Starting 31 December 2026, MCP will be available only on Core, Pro, and Ultimate plans. If you’re on a different plan, contact your account manager to discuss your options for continued access.
 </Callout>
 
 # Supported AI Clients

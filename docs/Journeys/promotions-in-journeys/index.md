@@ -11,7 +11,7 @@ With Promotions in Journeys, you can:
 - **Reward users at the right time.** Give a reward right after a key action, after a delay, or when a user comes back, so it reaches them at the time it has the most impact.
 - **Do it all in one flow.** Reward and message users in the same Journey, instead of running a separate promotion campaign and building messages around reward events.
 - **Send the right follow-up.** Branch on whether the reward was given, so only the users who received it get the message that mentions it.
-- **Measure each reward**. View stats for every Promotion node to see how many users were rewarded. For more information, refer to [Promotion Node Stats]().
+- **Measure each reward**. View stats for every Promotion node to see how many users were rewarded. For more information, refer to [Promotion Node Stats](doc:promotion-node-stats).
 
 <Callout icon="far fa-circle-info" theme="info">
   #### Private Beta

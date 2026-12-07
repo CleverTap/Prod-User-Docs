@@ -169,6 +169,12 @@ Once a campaign or a journey is created with a Control Group, the stats for it c
 
 # Control Group Exports
 
+<Callout icon="📘" theme="info">
+  #### **Exports Disabled**
+
+  Currently, the Journey Control Group exports option is disabled. If you want to enable this option, contact your Customer Success Manager.
+</Callout>
+
 Control group users can be exported to AWS S3. The option is available via _Settings_ > _Partners_ > _Exports_. To export control groups:
 
 1. Click the **Create Export** button and choose the export partner.
@@ -312,3 +318,5 @@ The Target Group and Control Group stats are computed and marked on the same day
               allow="autoplay; fullscreen"
               style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>
 `}</HTMLBlock>
+
+<br />

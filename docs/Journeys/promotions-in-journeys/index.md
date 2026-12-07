@@ -38,7 +38,7 @@ Because the branching is based on whether the points were actually credited, you
 
   Promotion nodes currently supports two types of reward types:&#x20;
 
-  - [Loyalty points](doc:create-loyalty-wallet) with a fixed number of points. Every user who reaches the node receives the same number of points.&#x20;
+  - [**Loyalty points**](doc:create-loyalty-wallet)**&#x20;with a fixed number of points**. Every user who reaches the node receives the same number of points.&#x20;
   - [Coupons](doc:create-coupons) with a single code based on user actions. The Journey assigns the same code to every user who qualifies.
 
   Only static values are currently supported. Other reward types, such as partner vouchers, and values that vary by user, such as event-based or personalized values, are coming soon.

@@ -51,7 +51,6 @@ You can create 4 different types of Control Groups:-
 
 <Image src="https://files.readme.io/cdfc1f4-Screenshot_2020-06-09_at_4.35.14_PM.png" alt="1001" align="center" caption="Create a System Control Group" border={true} />
 
-
 2. You can apply the Control Group to existing campaigns and journeys by selecting _Apply to all current campaigns and journeys_.
 
 <Callout icon="🚧" theme="warn">
@@ -83,18 +82,14 @@ You can create 4 different types of Control Groups:-
 
 <Image src="https://files.readme.io/e15bc24-Screenshot_2020-06-09_at_4.39.47_PM.png" alt="985" align="center" caption="Create a Custom Control Group" border={true} />
 
-
 2. Once you click on **+ Create New**, you are prompted to provide a name, purpose, and control group size
-
 
 <Image src="https://files.readme.io/3243bbf-Screenshot_2018-12-28_at_4.13.51_PM.png" alt="458" align="center" caption="Enter Details for Custom Control Group" border={true} />
 
 
 3. Now, you will be able to see the details of the custom control group(s) you created<br />You can create up to 10 Custom control groups
 
-
 <Image src="https://files.readme.io/dc6291f54714ec95d8c57a97e49e9249e011a66a2e6c52406324b5b9cd52377f-Custom_Control_Group.png" alt="1247" align="center" caption="View Details of all Custom Control Groups" border={true} />
-
 
 # Campaign and Journey Creation
 
@@ -168,12 +163,6 @@ Once a campaign or a journey is created with a Control Group, the stats for it c
    Revenue is calculated as ARPU (Average Revenue Per User)<br />\*\* where ARPU = Total Revenue / number of users
 
 # Control Group Exports
-
-<Callout icon="📘" theme="info">
-  #### **Exports Disabled**
-
-  Currently, the Journey Control Group exports option is disabled. If you want to enable this option, contact your Customer Success Manager.
-</Callout>
 
 Control group users can be exported to AWS S3. The option is available via _Settings_ > _Partners_ > _Exports_. To export control groups:
 
@@ -318,5 +307,3 @@ The Target Group and Control Group stats are computed and marked on the same day
               allow="autoplay; fullscreen"
               style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>
 `}</HTMLBlock>
-
-<br />

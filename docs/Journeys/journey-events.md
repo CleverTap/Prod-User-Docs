@@ -5,7 +5,7 @@ excerpt: >-
   events: Journey Qualified and Journey Exited and use them to power segments,
   campaigns, and follow-up journeys.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   robots: index
 ---

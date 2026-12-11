@@ -27,7 +27,7 @@ The following are some examples of how you can combine events to create composit
 | Credit Card Applied and Loan Applied        | Application Done     |
 | App Launched and Website Visited            | Engagement Activity  |
 
-## Composite Events List Page
+## Composite Events List
 
 The _Composite_ page lists your composite events. The counter above the list, such as 48/512 active events, shows how many events in your account count toward your global event limit.
 
@@ -78,7 +78,7 @@ Since the events are combined using an _OR_ condition, the composite event captu
   * You can combine existing events into a new composite event.
   * A composite event does not add to the event storage limit.
   * A composite event counts toward the global event limit.
-  * A compsite event can have a maximum of 20 constituent events.
+  * A composite event can have a maximum of 20 constituent events.
 </Callout>
 
 # Operations
@@ -190,8 +190,7 @@ To narrow the list to the composite events you need, apply filters as follows:
 2. In the _Filters_ panel, select one or more filters.
 3. Click **Apply**.&#x20;
 
-<Image src="https://files.readme.io/b8fc1c37c7a9ce6468615663b57250a766060251846224c9bea235792f6c9da5-image.png" alt="View Filter Options for Composit Events List Page" align="center" caption="View Filter Options for Composite Events List Page" border={true} />
-
+<Image src="https://files.readme.io/b8fc1c37c7a9ce6468615663b57250a766060251846224c9bea235792f6c9da5-image.png" alt="View Filter Options for Composite Events List Page" align="center" caption="View Filter Options for Composite Events List Page" border={true} />
 
 The following table describes the available filters:
 

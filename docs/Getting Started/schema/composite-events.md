@@ -1,6 +1,6 @@
 ---
 title: Composite Events
-excerpt: ''
+excerpt: Understand what are Composite events and their properties.
 deprecated: false
 hidden: false
 metadata:
@@ -10,126 +10,204 @@ metadata:
 next:
   description: ''
 ---
-## Overview
+# Overview
 
-Composite events provide you the ability to combine multiple events. A composite event can be used as a single event on the dashboard which can be analyzed in reports.  
+A composite event combines two or more existing events into a single event. You can use it like any other event on the dashboard, for example, in reports and segments, so you can analyze the combined activity in one place instead of switching between separate events.
 
-> 👍 Composite Events Examples
->
-> Some examples include:
->
-> * The *Video played* and *Song played* events can be combined into a single event called *Content consumed*.
-> * You may group *Item purchased* and *Subscription created* into a new composite event called *Money spent*.
+The following are some examples of how you can combine events to create composite events:
+
+| Constituent Events                          | Composite Event      |
+| ------------------------------------------- | -------------------- |
+| Video Played and Song Played                | Content Consumed     |
+| Item Purchased and Subscription Created     | Money Spent          |
+| Flight Booked, Hotel Booked, and Cab Booked | Travel Booking Done  |
+| Order Placed and Order Delivered            | Order Activity       |
+| Article Viewed and Blog Viewed              | Content Viewed       |
+| Cart Abandoned and Wishlist Abandoned       | Abandonment Activity |
+| Credit Card Applied and Loan Applied        | Application Done     |
+| App Launched and Website Visited            | Engagement Activity  |
+
+## Composite Events List Page
+
+The _Composite_ page lists your composite events. The counter above the list, such as 48/512 active events, shows how many events in your account count toward your global event limit.
+
+<Image src="https://files.readme.io/3fbfadf25a98a2ac3afe9dfe4d371df46a6e84778f3703116aa18853b9224bc3-image.png" alt="View Composite Events List Page" align="center" caption="View Composite Events List Page" border={true} />
+
+
+The following table describes each column in the list:
+
+| Column               | Description                                                                                                                                                                   |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Composite Event Name | The name of the composite event. For example, _Purchase Activity_.                                                                                                            |
+| Event Conditions     | The constituent events that make up the composite event. For example, _Charged, Bought, Purchased_.                                                                           |
+| Description          | The description of the event. Shows _Not generated_ yet until a description is added. For more information, refer to [Add Description.](doc:composite-events#add-description) |
+| Created On           | The date the composite event was created.                                                                                                                                     |
+| Modified By          | The email address of the user who last modified the composite event.                                                                                                          |
+| Modified On          | The date the composite event was last modified. The list is sorted by this column, newest first.                                                                              |
+| Properties           | The number of event properties added to the composite event, such as 0 properties.                                                                                            |
 
 # Create a Composite Event
 
-To create a composite event, perform the following steps:
+Suppose you want to analyze all purchase-related activities users perform. Your dashboard already tracks events such as _Flight Booked, Purchased,_**&#x20;**&#x61;n&#x64;**&#x20;**_Charged_. Instead of analyzing these events separately, you can combine them into a single composite event called _Flight Booking Activity_.
 
-1. Navigate to *Settings* > *Schema* > *Composite Events*. The *Composite Events* page displays. 
-2. Click the **Add composite event** button. 
-3. Name your event and select the events that you want to group together. In our example, we name the event as *Travel Bookings*. 
-4. Select the events and filter by properties, if required. In our example, we filter the *Hotel Booked* event by the event property *Rating* which is 3 stars and flight booked event by the event property *Class* (*Economy*).  
+1. Go to _Settings_ > _Schema_ > _Composite&#x20;_&#x66;rom the CleverTap dashboard.
+2. Click **Create Composite Event**.
+3. In the _Event name_ field, enter a name for the composite event. For example, Flight Booking Activity.
+4. Under _Constituent event_, select the first event. For example, Flight Booked.
+5. (Optional) Click **Filter** to add a condition to the event. For example, you can filter the _Flight Booked_ event by the booking _class_.
+6. To add another event, click **Add Event** and select _Purchased_.&#x20;
+7. Click **Add Event** again and select _Charged_.
+8. Click **Create**.
 
-> 📘 Additional Events
->
-> You can add any additional events (if required) or save the new composite event.
+<Image src="https://files.readme.io/33b40223abc4ab3e5c4851612851702611b194dcf7c9b95eec588356c9856579-2026-11-26_11-51-12_2.gif" alt="Create a Composite Event for Flight Booking Activity" align="center" caption="Create a Composite Event for Flight Booking Activity" border={true} />
 
-<Image title="Set Up Composite Event Options and Click Save" alt={619} align="center" width="80%" border={true} src="https://files.readme.io/06128bd-Events_Composite_Create.png">
-  Set Up Composite Event
-</Image>
 
-> 📘 Considerations
->
-> Consider the following:
->
-> * You can combine existing events into a new composite event. 
-> * This event does not add to the event storage limit. 
-> * This event adds to the global event limit.
-> * You can have a maximum of 20 underlying events in a composite event.
+Your composite event now includes three constituent events:
 
-# Delete a Composite Event
+- Flight Booked
+- Purchased
+- Charged
+
+Since the events are combined using an _OR_ condition, the composite event captures users who perform any one of these three events.
+
+<Callout icon="📘" theme="info">
+  ### Considerations
+
+  Keep the following in mind when you create composite events:
+
+  * You can combine existing events into a new composite event.
+  * A composite event does not add to the event storage limit.
+  * A composite event counts toward the global event limit.
+  * A compsite event can have a maximum of 20 constituent events.
+</Callout>
+
+# Operations
+
+You can perform the following operations from the _Composite_ page:
+
+* [View Constituent Events](doc:composite-events#view-constituent-events)
+* [Add Description](doc:composite-events#add-description)
+* [Add Event Property](doc:composite-events#add-event-property)
+* [Filter](doc:composite-events#filter)
+* [Delete](doc:composite-events#delete)
+
+## View Constituent Events
+
+To check which events and filters make up a composite event, perform the following steps:
+
+1. On the _Composite_ page, hover over any composite event.
+2. Click the _View constituent events_ icon.
+
+<Image src="https://files.readme.io/62fa6117510d7a253da4ecaf7db882b020d344d79600069a5282c2884a45fdd6-2026-11-26_13-11-11_1.gif" alt="View Constituent Events of a Composite Event" align="center" caption="View Constituent Events of a Composite Event" border={true} />
+
+
+<Callout icon="far fa-circle-info" theme="info">
+  ### Note
+
+  This window is read-only. You cannot edit the name or the constituent events of an existing composite event. To change them, create a new composite event.
+</Callout>
+
+## Add Description
+
+A description tells your team what the composite event represents. Descriptions appear in the Description column of the list. Until you add one, the column shows _Not generated yet_.
+
+To add a description, perform the following steps:
+
+1. On the _Composite_ page, hover over a composite event.
+2. Click **Add Description**.
+3. In the Description of event dialog, enter a brief description of the event. You can enter up to 280 characters.
+4. Click **Save**.
+5. (Optional) You can also use the CleverAI-suggested description. Click **Accept** to use it, or **Dismiss** to remove it and write your own.
+
+<Image src="https://files.readme.io/33bc9126783b3799146ab0c43fe3cb7acc1cc36ebd71fa9c1f4a525c2b04eb88-2026-11-26_13-20-05_1.gif" alt="Add Description to a Composite Event" align="center" caption="Add Description to a Composite Event" border={true} />
+
+
+## Add Property
+
+You can add properties of the constituent events to a composite event. Once added, you can use the property with the composite event, without referring to the underlying event.
+
+You can add two types of properties:
+
+* [Single Property](doc:composite-events#single-property)
+* [Composite Property](doc:composite-events#compositeproperty)
+
+### Single Property
+
+You can use one property from one constituent event. The composite event behaves as if the property belongs to it.
+
+For example, you add the _class_ property with the _Flight Booked_ composite event.
+
+To do so:
+
+1. Click **Add Property** on the properties page.
+2. For _Property type_, select _Single property_.
+3. Under _Event properties_, in the _Event list_, select a constituent event. For example, Flight Booked. The list shows only the constituent events of this composite event.
+4. In the _Property_ list, select the property. For example, class.
+5. Click **Add**.
+
+<Image src="https://files.readme.io/f44e22fdcb99986416b87641799517cbb3414ebc64f0b28a49bfd5c8171423a7-2026-11-26_15-24-25_1.gif" alt="Add a Single Property to a Composite Event" align="center" caption="Add a Single Property to a Composite Event" border={true} />
+
+### Composite Property
+
+Two or more properties from different constituent events, grouped under one name. When you analyze it, it works as a single property.&#x20;
+
+For example, group _Flight booked price_ from the _Flight Booked_ event and _Purchase amount&#x20;_&#x66;rom the _Purchased_ event into a property called _Booking revenue_.
+
+To do so:
+
+1. Click **Add Property** on the properties page.
+2. For _Property type_, select _Composite property_.
+3. In the _Composite property_ name field, enter a name. For example, _Booking Revenue_.
+4. Under _Event properties_, select a constituent event, such as _Flight Booked_**,** and then select the property from that event, such as _Price_.
+5. Click **Add Property** to add another row, then select another event, such as _Charged,_ and its property, such as _Amount_.
+6. Click **Add**.
+
+<Image src="https://files.readme.io/893aae6671f5b8eaec42de87e205f94fdff1fadcdefa60cfbcd03f279fe2e9a5-2026-11-26_15-28-06_1.gif" alt="Add a Composite Property to a Composite Event" align="center" caption="Add a Composite Property to a Composite Event" border={true} />
+
+
+After this, you can use the composite property in reports such as [Trends](doc:trends). For example, view a trend of Booking revenue.
+
+<Image src="https://files.readme.io/cfea8e2-Events_Composite_Trend.png" alt="View a Composite Property in Trends" align="center" caption="View a Composite Property in Trends" border={true} />
+
+## Delete a Composite Event
+
+Deleting a composite event stops all engagements that depend on it. Review the dependent engagements before you delete the event.
 
 To delete a composite event, perform the following steps:
 
-1. Click the ellipsis.
-2. Click the **Delete** icon to delete the composite event. 
+1. On the _Composite&#x20;_&#x70;age, hover over a composite event.
+2. Click the **Delete** icon.
+3. In the _Delete composite event_ window, review the table of dependent engagements. It shows the Campaign name, Channel, Start time, and Created by for each engagement that uses the event.
+4. Click **Delete**.
 
-<Image title="Click the Ellipsis Icon and Delete a Composite Event" alt={1401} align="center" border={true} src="https://files.readme.io/ee75996-1_Delete_composite_event.png">
-  Delete a Composite Event
-</Image>
+<Image src="https://files.readme.io/ca25f1a63f7a7999d3ab2b962fe0974c904c356349e184f5201e521abf3e46c0-2026-11-26_15-31-03_1.gif" alt="Delete a Composite Event" align="center" caption="Delete a Composite Event" border={true} />
 
-# Create a Composite Event Property
+## Filter a Composite Event
 
-Now that you have created a composite event, you can create a composite property using the properties of the underlying events. You can create a composite event property by grouping together two or more underlying event properties. After they are grouped together, they behave as a single event property. 
+To narrow the list to the composite events you need, apply filters as follows:
 
-For example, we create an event property called *Booking* revenue that groups the underlying properties such as *Flight* booked amount (from flight booked event) and *Hotel* booked amount (from the hotel booked event). When you analyze the *Booking* revenue property, it will function as a single event property. 
+1. Click the **Filter** icon.
+2. In the _Filters_ panel, select one or more filters.
+3. Click **Apply**.&#x20;
 
-You can add composite event properties from the *Composite Events* page. 
+<Image src="https://files.readme.io/b8fc1c37c7a9ce6468615663b57250a766060251846224c9bea235792f6c9da5-image.png" alt="View Filter Options for Composit Events List Page" align="center" caption="View Filter Options for Composite Events List Page" border={true} />
 
-To add a composite event property, perform the following steps:
 
-1. Click the **Add property** link for the required composite event from the list. 
+The following table describes the available filters:
 
-<Image title="Click +Composite Event" alt={1401} align="center" border={true} src="https://files.readme.io/21d4852-2_Add_property.png">
-  Composite Event Property
-</Image>
+| Filter             | Description                                                                                | Options                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Time Period        | Shows composite events created or modified in the selected date range.                     | _Created on_ or Modified on, with a date range. Default is _All time_.                             |
+| Properties         | Shows composite events based on whether they have properties.                              | _Has properties_, _No properties_                                                                  |
+| Modified By        | Shows composite events last modified by the selected user.                                 | Select user                                                                                        |
+| Description Status | Shows composite events based on how the description was added and whether it was reviewed. | _Manually Added_, _No Description_, _AI-Generated - Reviewed_, and _AI-Generated - Pending Review_ |
 
-2. Click the **Property** button and select *Add composite property*.
+# Composite Events Limitations
 
-<Image title="Click the Property Button and Select Add Composite Property" alt={1178} align="center" border={true} src="https://files.readme.io/2ec7b45-Events_Composite_Add_Property_compsite_and_single.png">
-  Add Property
-</Image>
+Before you create a composite event, note where you cannot use it:
 
-3. Select the properties to be added from the underlying events.
-
-<Image title="Map Event Property to the Composite Property and Click Save" alt={593} align="center" border={true} src="https://files.readme.io/5837078-Events_Composite_Add_composite_properties.png">
-  Map Event Property to Composite Property
-</Image>
-
-4. Click **Save**. 
-
-You can now start using this composite property instead of two separate underlying properties. For example, you can view a trend of the *Booking Revenue* property in the [Trends](doc:trends#view-a-trend) report. 
-
-<Image title="Click Properties Tab and Click View Trend" alt={1172} align="center" border={true} src="https://files.readme.io/cfea8e2-Events_Composite_Trend.png">
-  View Trend
-</Image>
-
-# Add an Individual Event Property
-
-You can choose to add any of the properties that belong to any of the underlying events as an individual property to the composite event. 
-
-The composite event behaves as a single event and this individual property behaves as its underlying property. Therefore, you can stop referencing the underlying event just to analyze a specific property. 
-
-For example, if you want to analyze an event called *Flight Class* from the flight booked event, you can add this event to the main composite event *Travel Bookings*, then use it as if it is an underlying property of this event. You do not need to use the Flight Booked event because the new composite property offers you a better view of your events. 
-
-You can add event properties from the *Composite Events* page. 
-
-To add a composite event property, perform the following steps:
-
-1. Click the **Add property** link for the required composite event from the list. 
-
-<Image title="Set Composite Event Property Options and Click Save" alt={613} align="center" border={true} src="https://files.readme.io/73bae29-Events_Composite_Create.png">
-  Add Composite Event Property
-</Image>
-
-2. Click the **Property** button on the top and select *Add property*.
-
-<Image title="Click the Property Button and Select Add Property." alt={1180} align="center" width="smart" border={true} src="https://files.readme.io/4607f7d-Events_Composite_Add_Property_Single.png">
-  Add Property
-</Image>
-
-3. Select the property to be added from the underlying event.  
-
-<Image title="Select the Property to be added from the Underlying Event" alt={517} align="center" width="smart" border={true} src="https://files.readme.io/eba39db-Events_Composite_Add_single_property.png">
-  Add Property to Event
-</Image>
-
-4. Click **Save**. 
-
-You have now grouped the underlying properties together. 
-
-> 🚧 Composite Events Limitations
->
-> * Composite events cannot be split by their event properties in Pivots, Trends, and Funnels.
-> * Composite events are not available for Intent Based Segments, Trigger Events in Campaigns (Live Behavior Segment), Flows, mapped events in Catalogs, Recommendations, and Bulletins. 
-> * Composite events cannot be exported using AWS S3 and GCP export feature.
+* You cannot split composite events by their event properties in Pivots, Trends, and Funnels.
+* Composite events are not available for Live Behavior Segments, event triggers in Campaigns, Flows, mapped events in Catalogs, Recommendations, and Bulletins.
+* Composite events are not available for Predictions and Conversion events.
+* You cannot use a composite event as a constituent event of another composite event.
+* You cannot export composite events using the AWS S3 and GCP export feature.

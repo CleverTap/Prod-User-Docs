@@ -3,116 +3,108 @@ title: Personalization in Journeys
 excerpt: Understand how to personalize your messages in journeys.
 deprecated: false
 hidden: false
+link:
+  new_tab: false
 metadata:
   title: ''
   description: ''
   robots: index
-next:
-  description: ''
 ---
-# Overview
+## Overview
 
-While creating a complex orchestration for your users, ending personalized messages is equally important to increase the actionability of those messages. The following steps guide you on achieving this within different engagement nodes available on Journeys:
+When you orchestrate a journey for your users, sending personalized messages makes each message more relevant, and users are more likely to act on it. For example, a message can greet the user by name and mention the item they left in their cart. It gets more attention than a generic reminder.
 
-* [Personalize Messages in Journeys](https://docs.clevertap.com/docs/personalization-in-journeys#personalize-messages-in-journeys)
-* [Personalize Events across Nodes](https://docs.clevertap.com/docs/personalization-in-journeys#personalize-events-across-nodes)
+Journeys support the following three types of personalization:
 
-# Personalize Messages in Journeys
+* [User Profile Property](#personalize-with-user-properties): Personalize with details stored on the user's profile, such as name or email, at any delay in the journey.
+* [Event Property Under 24 Hours](#personalize-with-event-properties-less-than-24-hours): Personalize with details of the triggering event in messages that follow it by less than 24 hours.
+* [Event Property Over 24 Hours](#personalize-with-event-properties-24-hours-or-more): Personalize with details of the triggering event, saved by Journey Context, in later messages.
 
-You can personalize messages journeys after you finish [constructing a journey](https://docs.clevertap.com/docs/construct-a-journey). To personalize the messages in Journeys from the engagement nodes:
+<Callout icon="📘" theme="info">
+  #### Need event details for longer than 24 hours?
 
-1. Click an engagement node and create a campaign. 
-2. Select *What*  and then select the *Message Type*.
+  Event personalization across nodes keeps event details for only 24 hours after the event. To personalize messages that go out later, or to keep a goal or exit tied to a specific order, use Journey Context. For more information, refer to [Journey Context](doc:journey-context).
+</Callout>
 
-<Image title="Select the message type for to create Journeys" alt={780} align="center" width="90% " border={true} src="https://files.readme.io/02868b8-Journeys_campaign_personalization.png">
-  Select the Message Type
-</Image>
+## User Property Personalization in Journeys
 
-3. Click *Go To Editor* to edit and personalize the message. You can either use the inline @ personalization option or the more advanced options from *Personalization* icon at the top of the page.
+User properties are the details that CleverTap stores on each user's profile. Examples are name, email address, phone number, and identity. They also include any custom properties that your account tracks. Use them when a message depends on who the user is, not on what they did.
 
-<Image title="Create a personalized message" alt={1988} align="center" width="90% " border={true} src="https://files.readme.io/055e687-CNP_Personalization.png">
-  Create a Personalized Message
-</Image>
+### Use Cases
 
-For more information about message personalization, see [Message Personalization across campaigns](doc:personalize-message-all)
+The following use cases show how user properties make a message more personal, even in journeys that finish within a day. The property names are examples. Use the properties that your account tracks.
 
-# Personalize Events across Nodes
+* **Event Ticketing**: A user opens the app on a Friday evening. The journey sends a push message, "Hi Riya, new Thriller movies are now showing in Mumbai. Book your seats." The message uses the _Name_, _Favorite Genre_, and _City_ properties.
+* **Food Delivery**: A user opens the app at lunchtime but does not place an order. Thirty minutes later, the journey sends a push message, "Hi Arjun, craving Biryani? Order from your favorite restaurants now." The message uses the _Name_ and _Favorite Cuisine_ properties.
+* **Quick Commerce**: A user opens the app but does not place an order. The journey sends an SMS, "Hi Meera, your Gold membership gives you free delivery on this order." The message uses the _Name_ and _Membership Tier_ properties.
 
-You can personalize an *Event Triggered Journey* to engage a user through the subsequent engagement nodes or messaging channels. 
+### User Properties Personalization for Messages
 
-For example, a user adds an item to the cart but does not purchase it. You can then create a journey to send personalized reminders for the abandoned cart item through different channels. To achieve this personalization, you can personalize multiple messages in the journey based on the event *Abandoned Cart* in the following order:
+You personalize a message in the editor of an engagement node after you construct the journey. To personalize a message with a user property:
 
-1. *Push Message Reminder*: After an hour of abandoning the cart, send a reminder message that says, "Hey, the iPhone 14 in your cart is still waiting."
-2. *Push Message Followup*: Send a follow-up message that says, "Still interested in iPhone 14? It’s still waiting in your cart; tap Buy to finish your purchase."
-3. *Email Message*: An email that includes the Product Name, Image, Price, and Link to the product purchase.
+1. Click an engagement node and create a campaign.
+2. Click **What**.
+3. Click the **Message Type** that you want to use.
 
-The previous action node decides the event in the subsequent engagement node when multiple engagement nodes exist. The following table explains the node personalization sequence:
+<Image src="https://files.readme.io/02868b8-Journeys_campaign_personalization.png" alt="The What section of an engagement node with the message type options displayed" title="Select the message type for a journey campaign" align="center" width="90% " border={true} />
 
-| Preceeding Node        | Subsequent Node | Is Event Personalization Available? |
-| :--------------------- | :-------------- | :---------------------------------- |
-| Action Segment Node    | Engagement Node | Yes                                 |
-| Inaction Segment Node  | Engagement Node | Yes (For main event)                |
-| Date Time Segment Node | Engagement Node | Yes                                 |
+4. Click **Go To Editor** to edit the message.
+5. In the message editor, click the **Personalization** icon at the top of the page, or type `@` in the message.
+6. Click **Profile**.
+7. Click the user property that you want to use, for example, **Name**.
+8. Enter a default value there, for example. CleverTap uses it when a user has no value for the property. The message then reads "Hi there" instead of leaving a blank space.
+9. Click **Done** to save the message.
 
-## Node Event Personalization Considerations
+<Image src="https://files.readme.io/055e687-CNP_Personalization.png" alt="The message editor showing a personalized message with the Personalization options" title="Create a personalized message" align="center" width="90% " border={true} />
 
-There are some factors to consider when personalizing events across engagement nodes:
+CleverTap reads the profile value when the user reaches the engagement node. The message uses the value that is on the profile at that point. For example, if an earlier node in the journey updates a property, the message uses the updated value.
 
-* Event personalization is available for the Action, Inaction, and Date Time segment nodes.
-* Currently, online channels such as Web Pop-up, In-App, and  App Inbox do not support Event Personalization across Nodes. 
+If *Nested Object Personalization* is enabled for your account, you can also use a property nested inside another profile property.
 
-## Valid Journeys for Node Personalization
+## &#x20;Event Properties Personalization (Less Than 24 Hours)
 
-The following scenarios indicate a valid user journey for node personalization:
+Event properties are the details of an action that a user performed, such as the product name and price in an _Added to Cart_ event. In an event-triggered journey, the engagement nodes can use the properties of the event that started it. This works even if other nodes sit between them. It is called _event personalization across nodes_. Use it when a message depends on what the user did. The message must go out within 24 hours of the event.
 
-### Personalize Engagement Nodes after Action Node
+### Use Cases
 
-You can personalize multiple messages in the journey based on the user event, that is, the abandoned cart event, when the engagement node follows the action node.  For example, if a user adds an item to the cart but does not purchase it, you can set up a journey to send reminders for the abandoned cart item. You can send a push message followed by an email message to nudge the user. 
+The following use cases show how event properties make a message relevant to what the user did. The event and property names are examples. Use the events that your account tracks.
 
-* Push Message Reminder: This is a reminder after an hour of abandoning the cart. A message that says, "Hey, the iPhone 14 in your cart is still waiting."
-* Email Message: This is an email that includes the Product Name, Image, Price, and Link to the product purchase.
+* **Bill Payments**: A payment fails because of a network error. Ten minutes later, the journey sends a push message, "Your $20 electricity bill payment did not go through. Tap to try again." The message uses the *Amount* and *Bill Type* properties of the _Payment Failed_ event.
+* **Video Streaming**: A user starts a series but does not finish the episode within two hours. The journey sends a push message, "Ready to finish Episode 4 of Mystery Island? Pick up where you left off." The message uses the *Series Name* and *Episode Number* properties of the _Video Started_ event.
+* **Travel Booking**: A user books a flight. Two hours later, the journey sends an email, "Your flight to Goa is confirmed. Add a cab for your airport pickup." The message uses the *Destination* property of the _Booking Confirmed_ event.
 
-Following is a sample Journey flow:\
-*Action Node  >  Engagement Node 1 >  Engagement node 2*
+### Event Properties Personalization for Messages
 
-<Image title="Sample journey flow showing engagement nodes after action node" alt={2356} align="center" border={true} src="https://files.readme.io/737d23f-277a7fc-Action_engage1_engage2.png">
-  Sample Journey - Engagement Nodes after Action Node
-</Image>
+Before you start, make sure the journey begins with an event and that the delay before the engagement node is less than 24 hours. To personalize a message with an event property:
 
-### Personalize Engagement Node with Delay
+1. Click the engagement node that follows the event, and create a campaign.
+2. Click **What**.
+3. Click the **Message Type** that you want to use.
+4. Click **Go To Editor** to edit the message.
 
-You can set up a maximum delay of less than 24 hours per node in a journey. The following journey shows a 15-hour delay for each node.  Send a push message after 15 hours and send another email message after 15 hours of delay.
+<Image src="https://files.readme.io/02868b8-Journeys_campaign_personalization.png" alt="The What section of an engagement node with the message type options displayed" title="Select the message type for a journey campaign" align="center" width="90% " border={true} />
 
-Following is a sample Journey flow:\
-*Action Node  > (delay of 15 hrs) > Engagement Node 1 > (delay of 15 hrs) > Engagement node 2*
 
-<Image title="Sample journey flow showing engagement node with delay" alt={2384} align="center" border={true} src="https://files.readme.io/2e33188-614275c-Action_delay_case2.png">
-  Sample Journey - Engagement Node with Delay
-</Image>
+5. In the message editor, click the **Personalization** icon at the top of the page.
+6. Click **Event**.
 
-### Personalize Engagement Node with Delay and Controller Node
+![](https://files.readme.io/db26dbfaa976536ce12980e28745dfdbdab9bfd074617e3296bd9a76c8555fd5-Screenshot_2026-12-08_at_16.18.19.png)
 
-You can personalize an event across two engagement nodes even if there is a Controller Node, such as User Profile Update, or IntelliNODE, between these engagement nodes.
+7. Click the event property that you want to use, for example, **Destination**.
+8. Enter a default value, for example, _your destination_. CleverTap uses it when event details are unavailable for a message.
+9. Click **Done** to save the message.
 
-Consider a Journey where Engagement Node 1 before the Controller Node and Engagement Node 2 after the Controller Node (updating a user profile) can be personalized based on the event in the Entry Node.
+When you publish the journey, CleverTap verifies that each message can retrieve its details from a single event. If it cannot, it shows the error "Validation for Event Personalization failed", and you cannot publish the journey. This happens when a message that uses event properties meets any of the following conditions:
 
-Following is a sample Journey flow:\
-*Action Node  > (delay of 15 hrs) > Engagement Node 1 > Controller node > (delay of 15 hrs) > Engagement node 2*
+* The message node has more than one incoming path.
+* The message node comes directly after a Wait node.
+* The message node comes after a Segment timeout path.
+* The message breaks one of the [three rules](#when-event-personalization-is-available).
 
-<Image title="Sample journey flow showing engagement node with delay and controlled node" alt={3510} align="center" border={true} src="https://files.readme.io/9d3099e-6accfcc-Action_controller.png">
-  Sample Journey Flow - Engagement Node with Delay and Controller Node
-</Image>
+## Event Properties Personalization (24 Hours or More)
 
-### Personalize Events across Multiple Action Nodes
+Event personalization across nodes cannot reach messages sent 24 hours or more after the event. In this case, use Journey Context. It saves the event properties that you choose, so that later messages in the journey can use them while your Journey Timeout Window lasts. It can also keep a goal or exit tied to a specific order.
 
-You can only personalize events from a preceding Action Node. Consider the following scenario: The entry segment is an Action Node *Segment 1*. All the subsequent engagement nodes get a trigger event from *Segment 1*. However, if you add another Action Node  *Segment 2*  in the Journey, all the subsequent engagement nodes get a trigger event from  *Segment 2* . 
+For more details, refer to [Journey Context](doc:journey-context).
 
-Refer to the following Journey example:
-
-*Segment 1 (Event 1) > Engagement Node 1(Event 1) > Engagement Node 2 (Event 1) > Segment 2 (Event 2) > Engagement Node 3 (Event 2) > Engagement Node 4 (Event 2)*
-
-Now, all the engagement nodes after *Engagement Node 3* will only get trigger events from *Segment 2* for event personalization.  
-
-<Image title="Sample journey flow showing event across multiple action nodes" alt={5478} align="center" border={true} src="https://files.readme.io/ea42acf-fb01df9-two_action_nodes.png">
-  Sample Journey Flow - Events Across Multiple Action Nodes
-</Image>
+<br />

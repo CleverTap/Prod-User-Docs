@@ -177,7 +177,7 @@ View previous updates in [What's New: 2025](https://docs.clevertap.com/docs/rele
     </div>
     <h3 class="release-note-heading">Conversions Board Attribution Models</h3>
     <div class="badge enhancement">ENHANCEMENT</div>
-    <div class="badge public-beta">PUBLIC BETA</div>
+    <div class="badge beta">BETA</div>
   </div>
   <div class="release-note-body">
     <p>You can now choose how Conversions Board divides credit for a conversion among the campaigns and journeys a user engaged with.</p>

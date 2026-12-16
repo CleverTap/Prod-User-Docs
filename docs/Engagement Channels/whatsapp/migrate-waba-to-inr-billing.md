@@ -9,7 +9,7 @@ metadata:
 ---
 # Overview
 
-Meta now requires WhatsApp Business Accounts (WABAs) that belong to businesses in India to bill in Indian Rupees (INR). If your WABA bills in United States Dollars (USD), you must move it to INR billing.
+Meta now requires WhatsApp Business Accounts (WABAs) for businesses in India to bill in Indian Rupees (INR). If your WABA bills in United States Dollars (USD), you must move it to INR billing.
 
 > 🚧 Migration Deadline
 >
@@ -82,6 +82,27 @@ The migration includes the following steps:
 3. In the row for _Retail WABA_, click the three-dot menu.
 
 4. Click **Migrate WABA**.
+
+   <HTMLBlock>{`
+   <div
+     style="
+       position: relative;
+       padding-bottom: 56.25%;
+       height: 0;
+       border-radius: 0;
+       box-shadow: 0 15px 40px rgba(63,58,79,.3);
+       overflow: hidden;
+       min-width: 320px;">
+     <iframe
+       src="https://clevertap.portal.trainn.co/share/17uU3U7071inUOiwPXHu1w/embed?autoplay=false"
+       frameborder="0"
+       webkitallowfullscreen
+       mozallowfullscreen
+       allowfullscreen
+       allow="autoplay; fullscreen"
+       style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+   </div>
+   `}</HTMLBlock>
 
    Read the message in the **Migrate to WABA billed in INR?** dialog. The dialog confirms that the migration covers all phone numbers, templates, and associated Flows in the WABA, and that only outdated formats and unused Flows are skipped.
 
@@ -170,6 +191,25 @@ You move them by running the migration flow in CleverTap, as described in [Migra
 ### Does Meta delete the original WABA?
 
 No. The original WABA stays visible in your Meta Business Suite, but it can no longer send messages after the migration completes.
+
+### What do I do if the Migration Status shows FAILED?
+
+The update did not finish, but you can restart it. Open the row's actions menu and choose Migrate phone numbers.
+
+### Why does the Migration Status stay at Preparing or In Progress?
+
+Meta may still be working on the update. Click Refresh Migration Status after a few minutes. If the status does not change for a couple of hours, contact CleverTap support.
+
+### Why is Refresh Migration Status greyed out?
+
+The button is greyed out in either of these cases:
+
+- No update is running for that WABA.
+- The status was refreshed in the last 30 seconds. CleverTap also refreshes the status when the page opens, so the button can stay greyed out for 30 seconds after the page loads.
+
+### What if the WABA is shared with another CleverTap account?
+
+Each account updates its own setup separately. If the other account has already started the update, wait for it to finish, then refresh the status on your account.
 
 # Next Steps
 

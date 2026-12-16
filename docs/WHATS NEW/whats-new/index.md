@@ -167,7 +167,7 @@ View previous updates in [What's New: 2025](https://docs.clevertap.com/docs/rele
 ## December
 
 <HTMLBlock>{`
-<div class="release-note article" data-category="campaigns" id="event-personalization-beyond-24-hours-for-inaction-campaigns">
+<div class="release-note article" data-category="campaigns" id="conversions-board-attribution-models">
   <div class="release-note-header">
     <div class="anchor-link-icon">
       <a href="#event-personalization-beyond-24-hours-for-inaction-campaigns"><i class="fa-light fa-anchor"></i></a>

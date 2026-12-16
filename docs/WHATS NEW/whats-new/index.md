@@ -164,40 +164,6 @@ View previous updates in [What's New: 2025](https://docs.clevertap.com/docs/rele
 
 # 2026
 
-## December
-
-<HTMLBlock>{`
-<div class="release-note article" data-category="campaigns" id="event-personalization-beyond-24-hours-for-inaction-campaigns">
-  <div class="release-note-header">
-    <div class="anchor-link-icon">
-      <a href="#event-personalization-beyond-24-hours-for-inaction-campaigns"><i class="fa-light fa-anchor"></i></a>
-    </div>
-    <div>
-      <img src="https://files.readme.io/370216d2a5ec47fd419bc47a95762d51295730db345b40f825b3de7115e6e667-Campaigns.svg" alt="Campaigns" class="release-note-heading-icon"/>
-    </div>
-    <h3 class="release-note-heading">Conversions Board Attribution Models</h3>
-    <div class="badge enhancement">ENHANCEMENT</div>
-    <div class="badge private-beta">PRIVATE BETA</div>
-  </div>
-  <div class="release-note-body">
-    <p>You can now choose how Conversions Board divides credit for a conversion among the campaigns and journeys a user engaged with.</p>
-    <p>With this enhancement, you can:</p>
-    <p>
-      <ul>
-        <li>Choose the Last Touch (default), First Touch, or Multi Touch attribution model.</li>
-        <li>Split Multi Touch credit using Linear, Time Decay, or Custom percentages.</li>
-        <li>Count conversions by clicks or views, using the Click Through or View Through attribution criteria.</li>
-        <li>Compare how each model affects conversions, revenue, and custom metrics in the Engagement Performance Table.</li>
-        <li>Save the attribution model and criteria in bookmarks, and export data using them.</li>
-        <li>Create custom metrics with event-level and property-level functions on your conversion event data.</li>
-      </ul>
-    </p>
-    <p>For more information, refer to <a href="https://docs.clevertap.com/docs/conversions-board" target="_blank">Conversions</a>.</p>
-  </div>
-  <hr/>
-</div>
-`}</HTMLBlock>
-
 ## October
 
 <HTMLBlock>{`

@@ -7,6 +7,8 @@ link:
 metadata:
   description: Learn how to migrate your WABA billed in USD to INR billing.
 ---
+<br />
+
 # Overview
 
 Meta now requires WhatsApp Business Accounts (WABAs) for businesses in India to bill in Indian Rupees (INR). If your WABA bills in United States Dollars (USD), you must move it to INR billing.
@@ -61,7 +63,7 @@ CleverTap copies the assets you use to send messages to the new WABA and skips t
 
 # Exchange Rate for Billing
 
-After the migration, you pay in INR, so CleverTap converts your usage charges from USD to INR. CleverTap uses the spot rate on the last day of the month, which is the market rate for exchanging USD for INR on that day. CleverTap takes this rate from [OANDA](https://www.oanda.com/). The same rate applies to all of your WABAs.
+After the migration, the currency on your CleverTap invoices does not change, as per your contract with CleverTap. For example, if CleverTap invoices you in USD, Meta now bills CleverTap in INR. CleverTap then converts that INR amount to USD using the [SPOT rate](https://www.oanda.com/) on the last day of the month and issues your invoice for all your WABAs in USD.
 
 # Migrate a WABA
 

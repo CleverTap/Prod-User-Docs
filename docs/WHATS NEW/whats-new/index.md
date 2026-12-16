@@ -170,7 +170,7 @@ View previous updates in [What's New: 2025](https://docs.clevertap.com/docs/rele
 <div class="release-note article" data-category="campaigns" id="conversions-board-attribution-models">
   <div class="release-note-header">
     <div class="anchor-link-icon">
-      <a href="#event-personalization-beyond-24-hours-for-inaction-campaigns"><i class="fa-light fa-anchor"></i></a>
+      <a href="#conversions-board-attribution-models"><i class="fa-light fa-anchor"></i></a>
     </div>
     <div>
       <img src="https://files.readme.io/370216d2a5ec47fd419bc47a95762d51295730db345b40f825b3de7115e6e667-Campaigns.svg" alt="Campaigns" class="release-note-heading-icon"/>

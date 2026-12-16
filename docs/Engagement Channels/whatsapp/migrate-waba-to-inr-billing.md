@@ -76,16 +76,19 @@ Copying templates takes a long time, so CleverTap has already created your new W
 
 The migration includes the following steps:
 
-1. Go to *Settings > Channels > WhatsApp*.
+1. Go to _Settings > Channels > WhatsApp_.
+
 2. Click the **WhatsApp Direct** tab.
+
 3. In the row for Retail WABA, click the three-dot menu.
+
 4. Click **Migrate WABA**.
+
 5. Read the message in the **Migrate to WABA billed in INR?** dialog. The dialog confirms that the migration covers all phone numbers, templates, and associated Flows in the WABA, and that only outdated formats and unused Flows are skipped.
+
 6. Click **Migrate**.
 
-   [Placeholder: screenshot of the Migrate to WABA billed in INR? dialog]
-
-7. Confirm that the *Migration started. This may take some time. Refresh Migration Status to check progress.* message appears.
+7. Confirm that the _Migration started. This may take some time. Refresh Migration Status to check progress._ message appears.
 
 The migration has now started, and the *Migration Status* of Retail WABA shows **In Progress**. Continue to the next section to follow its progress.
 

@@ -63,7 +63,7 @@ CleverTap copies the assets you use to send messages to the new WABA and skips t
 
 # Exchange Rate for Billing
 
-After the migration, the currency on your CleverTap invoices does not change, as per your contract with CleverTap. For example, if CleverTap invoices you in USD, Meta now bills CleverTap in INR. CleverTap then converts that INR amount to USD using the [SPOT rate](https://www.oanda.com/) on the last day of the month and issues your invoice for all your WABAs in USD.
+After the migration, the currency on your CleverTap invoices does not change, as per your contract with CleverTap. For example, if CleverTap invoices you in USD, Meta now bills CleverTap in INR. CleverTap then converts that INR amount to USD using the [SPOT rate](https://www.oanda.com/currency-converter/en/?from=USD\&to=INR\&amount=1) on the last day of the month and issues your invoice for all your WABAs in USD.
 
 # Migrate a WABA
 

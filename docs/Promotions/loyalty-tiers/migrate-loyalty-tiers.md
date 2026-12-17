@@ -222,15 +222,15 @@ Understanding what happens in the system after you click **Create** helps you se
 
 CleverTap processes the migration in the following order:
 
-1. **User tier assignment**: CleverTap maps each user in the uploaded user tier data file to their corresponding tier. For each user being enrolled into the tier system for the first time, a _CT Tier Entered_ event is triggered.
+1. **User tier assignment**: CleverTap maps each user in the uploaded user tier data file to their corresponding tier. For each user being enrolled into the tier system for the first time, a _CT Tier Updated_ event with `updateType` set to `entry` is triggered.
 2. **Historical data ingestion**: Historical activity files are validated and stored for each user, including their event details and timestamps.
-3. **Tier computation**: The tier computation engine filters the ingested historical data against your configured tier criteria and calculates each user's achieved progress values using the _Event occurrence_, _Sum of event property_, and _Points in qualification window_ parameters. If historical activity data indicates that a user qualifies for a higher tier than the assigned tier, a _CT Tier Upgraded_ event is triggered after computation completes.
+3. **Tier computation**: The tier computation engine filters the ingested historical data against your configured tier criteria and calculates each user's achieved progress values using the _Event occurrence_, _Sum of event property_, and _Points in qualification window_ parameters. If historical activity data indicates that a user qualifies for a higher tier than the assigned tier, a _CT Tier Updated_ event with `updateType` set to `upgrade` is triggered after computation completes.
 
 ## Live Events During Migration
 
 While the tier system is being created and migration is in progress, the system handles the live user activity as follows:
 
-* Events matching the base tier entry criteria are accepted, and the user is enrolled in the base tier in real time.
+* Events that match the base-tier entry criteria are accepted, and the user is enrolled in the base tier in real time.
 * Events matching tier upgrade criteria are accepted and stored. Tier progression for these events is computed after the user is enrolled, applying the appropriate qualification window options (_Within tier validity_ and _Within a time period_) depending on your configuration.
 
 <Callout icon="📘" theme="info">
@@ -245,7 +245,7 @@ Both migration steps require CSV files structured in a specific format. This sec
 
 ## User Tier Data CSV Format
 
-Use this file to assign users to specific tiers at launch. Each row in the file represents one user and the tier they should be assigned to. The file must exactly match the column structure below, and any deviation in column naming or formatting will result in rejection.
+Use this file to assign users to specific tiers at launch. Each row in the file represents one user and the tier they should be assigned to. The file must exactly match the column structure below; any deviation in column names or formatting will result in rejection.
 
 <Table align={["left","left","left"]}>
   <thead>
@@ -319,7 +319,7 @@ The following are the file requirements:
 
 ### Sample File for Existing Client
 
-The following sample shows the expected format for an existing client migrating from a legacy tier system. The `tierStartDate` column is required and should reflect the date each user originally entered the tier in your legacy system.
+The following sample illustrates the expected format for an existing client migrating from a legacy-tier system. The `tierStartDate` column is required and should reflect the date each user originally entered the tier in your legacy system.
 
 ```
 identity,tierID,tierStartDate
@@ -390,7 +390,7 @@ CleverTap validates the entire user tier data file before processing any rows. I
 
 ### Historical Activity Validation Rules
 
-CleverTap validates the entire historical activity file before processing. As with the user tier data file, a single row-level error results in the entire file being rejected. Review the table below to understand each validation case and how to resolve it before re-uploading.
+CleverTap validates the entire historical activity file before processing. As with the user tier data file, a single row-level error causes the entire file to be rejected. Review the table below to understand each validation case and how to resolve it before re-uploading.
 
 | Error                                                  | Cause                                                                                                             | How to fix                                                                                                                                                                                 |
 | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -414,11 +414,11 @@ No. Migration can only be performed during tier creation, before you click **Cre
 
 ### Q. Can I edit or delete loyalty tiers?
 
-Once created, loyalty tiers can not be edited or deleted. Ensure the entire setup is accurate, and all file uploads for assigning tiers and migrating historic data have been successful. You may save the setup as a draft to review it later, before completing creation.
+Once created, loyalty tiers can not be edited or deleted. Ensure the entire setup is accurate and that all file uploads for assigning tiers and migrating historical data have been successful. You may save the setup as a draft to review it later, before completing creation.
 
 ### Q. What happens to new users who join after the tier system is published?
 
-New users are not affected by the migration. They enter the tier system through the normal base tier entry flow configured in [Key Details](doc:create-loyalty-tiers#key-details) section, either automatically if base tier entry is set to **All users**, or upon completing the qualifying event if set to **Specific users**.
+New users are not affected by the migration. They enter the tier system through the normal base-tier entry flow configured in the [Key Details](doc:create-loyalty-tiers#key-details) section, either automatically if base-tier entry is set to **All users**, or upon completing the qualifying event if set to **Specific users**.
 
 ### Q. Can I upload multiple CSV files in the same migration step?
 
@@ -430,7 +430,7 @@ Both must be in Unix epoch format, a numeric value representing the number of se
 
 ### Q. My user exists in CleverTap but is flagged as `identity not found`. Why?
 
-The identity value in your CSV must exactly match the way the user is identified in CleverTap, including the identifier type (i.e., email, phone, or identity). Check for extra spaces, formatting differences, or a mismatch in identifier type. If the user does not exist in CleverTap, create the user profile first, then re-upload the file.
+The identity value in your CSV must exactly match how the user is identified in CleverTap, including the identifier type (for example, email, phone, or identity). Check for extra spaces, formatting differences, or a mismatch in identifier type. If the user does not exist in CleverTap, create the user profile first, then re-upload the file.
 
 ### Q. What if I leave `tierStartDate` blank for an existing client?
 
@@ -447,3 +447,5 @@ Processing time depends on the volume of data and can range from a few minutes t
 ### Q. Are tier upgrade events captured while migration is in progress?
 
 Yes. While the tier system creation and migration are in progress, events configured for tier upgrade parameters continue to be captured. These events are considered for tier upgrades as users are enrolled in the tier system.
+
+<br />

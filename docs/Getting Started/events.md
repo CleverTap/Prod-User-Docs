@@ -592,6 +592,29 @@ System events are events recorded automatically after you integrate our SDK.
 
     <tr>
       <td>
+        CT Tier Updated
+      </td>
+
+      <td>
+        This event is raised whenever a user's loyalty tier changes. A single event covers entry, upgrade, downgrade, and renewal, and the `updateType` property indicates which one occurred.&#x20;
+      </td>
+
+      <td>
+        The following properties are captured as part of this event:
+
+        * **updateType**: The kind of tier change. Possible values are:
+          * `entry`: The user entered the tier program for the first time.
+          * `upgrade`: The user moved to a higher tier.
+          * `downgrade`: The user moved to a lower tier.
+          * `renewal`: The user's tier is renewed to the same tier for a new validity period when the current one ends.
+        * **tierID**: The ID of the tier the user holds after the update. For example, Gold or Silver.
+        * **tierProgrammeID**: The ID of the tier program the change belongs to. This value is the same for all users in the program.
+        * **updateDate**: The date and time when the tier changed, in epoch format.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
         CT Partner Voucher Rewarded
       </td>
 

@@ -14,6 +14,12 @@ Welcome to the Events changelog document for CleverTap. This changelog provides 
 
 We are dedicated to empowering businesses with advanced mobile marketing and analytics capabilities and delivering continuous improvements to meet our users' evolving needs. Stay tuned as we update this changelog regularly to inform our customers of any changes to existing system events or the introduction of new ones.
 
+# December 2026
+
+| Change Release Date | Event Name      | Property Name | Update Type | Description                                                                                                                                                                                                                                |
+| ------------------- | --------------- | ------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| December 17, 2026   | CT Tier Updated |               | Event Added | This event is raised whenever a user's loyalty tier changes (entry, upgrade, downgrade, or renewal). For more information about the properties of this event, refer to _CT Tier Updated_ under [System Events](doc:events#system-events)​. |
+
 # October 2026
 
 | Change Release Date | Event Name           | Property Name | Update Type          | Description                                                                                                                                                                                                                                                                                                                                                                                         |

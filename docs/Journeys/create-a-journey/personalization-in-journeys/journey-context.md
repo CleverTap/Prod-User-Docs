@@ -24,19 +24,33 @@ This feature helps with the following:
 - **Keep using saved details, even with other steps in between**. Adding a wait, a branch, or another step between saving the details and using them does not cause you to lose them.
 - **End a Journey for the right customer, and the right reason**. Instead of ending a Journey for anyone who does something similar, end it only for the customer who does that one specific thing, for example, completing that exact order.
 
-# Use Cases
+## Use Cases
 
-## Personalize Message with Details from Earlier Event
+These examples show Journey Context at work. Each one saves details when your app raises an event, then uses them in a message sent more than 24 hours later. The Journey ends only for the customer's own order, application, or choice.
 
-A customer places an order. A day later, you want to send them a push about that same order, and a few days after that, a follow-up email that mentions it again. Journey Context saves the order's details when the order is placed, so you can still use them in later messages, even though standard personalization would already have expired by then.
+### Recover an Abandoned Cart for a Specific Product
 
-## **Combine Details from Different Events in Single Message**
+Your app raises _Added to Cart_ when a customer adds a product to their cart, for example, a pair of running shoes. If they do not buy, you follow up for up to three days with messages that name the shoes and their category. The Journey stops only when the customer orders those shoes.
 
-A message does not have to be limited to just one saved event. For example, a win-back email could mention the item a customer added to their cart on one line and a discount code from a separate promotion they viewed on another, in the same message, by referencing both saved contexts.
+- **What you save:** `Product Name` and `Product Category` from the _Added to Cart_ event.
+- **What they receive:** A push notification after three hours, an email a day later, and another email two days after that.
+- **When they leave:** An _Order Placed_ event with a matching `Product Name`.
 
-## Exit Journey Based on Specific Transaction, Not Any Matching Event
+### Nudge Customers to Finish a Partial Loan Application
 
-The Journey should stop for a customer only if this specific order is canceled or this specific shipment is returned, not if the customer cancels or returns something unrelated. A Goal matched against the captured order and shipment context keeps the exit scoped to the same transaction that started the Journey.
+Your app raises _Loan Application Started_ when a customer begins a home loan application without submitting it. Two days later, you remind them to finish it and name the pending step, such as Know Your Customer (KYC) verification. The Journey stops only when that application is submitted, even if the customer has another one open.
+
+- **What you save:** `Loan Type`, `Pending Step`, and `Application ID` from the _Loan Application Started_ event.
+- **What they receive:** A push notification after two days, then an email three days after the push.
+- **When they leave:** An _Application Submitted_ event with a matching `Application ID`.
+
+### Bring Players Back to the Next Level
+
+Your app raises _Level Completed_ when a player finishes a level. If the player stops playing, you nudge them two days later to play the next level by name. When they start that level, the goal is met and the Journey ends.
+
+- **What you save:** `Next Level Name` from the _Level Completed_ event.
+- **What they receive:** A push notification after two days, then a second push three days after the first.
+- **When they leave:** A _Next Level Started_ event, which meets the goal.
 
 <Callout icon="📘" theme="info">
   #### **Note**
@@ -55,8 +69,7 @@ Consider an online retailer that wants to remind customers who add an item to th
 
 Without Journey Context, the _Product Purchased_ event cannot reliably reference the original product that was added to the cart.
 
-Following is the Journey flow:
-
+The following is the Journey flow:
 
 <Image src="https://files.readme.io/7a1d3415e9beb76b379b66b4ef047c9a5dcc2fb1f9fd5a3f8d8af6ec7ee7d4cf-Journey_with_Context.png" align="center" caption="Journey with Context" border={true} />
 
@@ -90,14 +103,13 @@ To capture context from a triggering event, perform the following steps:
 
 ## Personalize Messages with Captured Context
 
-Both messages go out more than 24 hours after _Added to Cart_, so both need Journey Context.&#x20;
+Both messages go out more than 24 hours after _"Added to Cart_," so they both need Journey Context.&#x20;
 
 To reference captured context in a message, perform the following steps:
 
-1. Open the engagement node that sends the personalized message, for example, Push Notification for confirming the order.
+1. Open the engagement node that sends the personalized message, for example, the Push Notification that reminds the customer about the item in their cart.
 
 2. _Personalize_ your message in the editor using Liquid tags, as shown in the example below. Insert the context token for each property you need, for example `JourneyContexts["Added to Cart"]["Product Name"]`.
-
 
    <Image src="https://files.readme.io/ac14cc637abcbcb0647de49e6e2c19cbf41b32dc5967069dc0330a48efbd9715-Push_-_Message_1.png" align="center" caption="Personalizing Push Notification for Cart Reminder" border={true} />
 
@@ -113,16 +125,14 @@ Repeat this for every engagement node that needs context, referencing whichever 
 Both messages and the exit goal remain tied to the specific product added to the cart throughout, well beyond the standard 24-hour personalization window.
 
 <Callout icon="🚧" theme="warn">
-  #### **Warning**
-
-  <br />Details saved with Journey Context are only available for as long as your Journey Timeout Window lasts (6 months, by default, unless you change it). After that window passes, the saved details are gone. In a message, this means any Journey Context token falls back to its default text instead of the real value. In a Goal or exit condition, there is nothing left to match against, so that condition can no longer be met.
+  **Warning**<br />Details saved with Journey Context are only available for as long as your Journey Timeout Window lasts (6 months, by default, unless you change it). After that window passes, the saved details are gone. In a message, this means any Journey Context token falls back to its default text instead of the real value. In a Goal or exit condition, there is nothing left to match against, so that condition can no longer be met.
 
   For example, the Journey Timeout Window is 30 days, and you save details on Day 1. Any message that tries to use those details after Day 30 sends its fallback text instead, and any Goal or exit condition depending on them stops working. Set your Timeout Window to cover the full length of your Journey.
 </Callout>
 
 ## Map Exit or Goal Condition to Captured Contexts
 
-To make an exit or goal condition depend on the same order or shipment you captured earlier, perform the following steps:
+To make an exit or goal condition depend on the same product you captured earlier, perform the following steps:
 
 1. Open the exit or goal node for the Journey.
 
@@ -138,15 +148,13 @@ To make an exit or goal condition depend on the same order or shipment you captu
 
 4. Click **Save & Close** to save the mapping.
 
-The Journey now exits only when the customer buys this specific product.
+The Journey now exits only when the customer buys the product saved in this context.
 
 # Choosing Right Personalization Approach
 
 The choice comes down to timing and scope:
 
-- **Use standard event personalization across nodes** when the node that needs the data fires within 24 hours of its own triggering event, and does not need details from any other event. In the running example, the order confirmation itself needs nothing beyond what _Order Placed_ already provides, so it does not need Journey Context.
+- **Use standard event personalization across nodes** when the node that needs the data fires within 24 hours of its own triggering event, and does not need details from any other event. For example, a message sent within 24 hours of _Added to Cart_ that mentions only that event's properties does not need Journey Context.
 - **Use Journey Context** when a node needs data from an event that occurred more than 24 hours earlier, when a single message needs to combine details from multiple events, or when a Goal needs to remain tied to the exact order or transaction rather than to any similar event. In the running example, the shipping update needs Journey Context on all three counts: it fires days after _Order Placed_, it references both events, and its Goals must match this specific order.
 
 The two mechanisms are not mutually exclusive within a single Journey. As this walkthrough shows, the same Journey can rely on standard personalization for an immediate node and switch to Journey Context only where the 24-hour window or the single-event limit would otherwise get in the way.
-
-<br />

@@ -103,19 +103,19 @@ The following steps provide a high-level flow for importing data from your cloud
   }
 </style>
 <div class="grid">
-  <a href="https://staging.docs.user.clevertap.net/docs/create-file-based-import" class="integration-card">
+  <a href="https://docs.clevertap.com/docs/create-file-based-import" class="integration-card">
     <div class="name">Configure Import</div>
   </a>
-  <a href="https://staging.docs.user.clevertap.net/docs/map-data-for-file-based-import" class="integration-card">
+  <a href="https://docs.clevertap.com/docs/map-data-for-file-based-import" class="integration-card">
     <div class="name">Map Data</div>
   </a>
-  <a href="https://staging.docs.user.clevertap.net/docs/map-data-for-file-based-import#perform-dry-run-recommended" class="integration-card">
+  <a href="https://docs.clevertap.com/docs/map-data-for-file-based-import#perform-dry-run-recommended" class="integration-card">
     <div class="name">Perform Dry Run</div>
   </a>
-  <a href="https://staging.docs.user.clevertap.net/docs/schedule-file-based-import" class="integration-card">
+  <a href="https://docs.clevertap.com/docs/schedule-file-based-import" class="integration-card">
     <div class="name">Schedule Import</div>
   </a>
-  <a href="https://staging.docs.user.clevertap.net/docs/import-listing-and-stats-for-file-based-import" class="integration-card">
+  <a href="https://docs.clevertap.com/docs/import-listing-and-stats-for-file-based-import" class="integration-card">
     <div class="name">Import Listing and Stats</div>
   </a>
 </div>

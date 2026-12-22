@@ -81,12 +81,12 @@ The following table lists the tools available for analyzing user profile data, f
 
 The following table lists the tools for viewing saved segments and defining audiences before you use them in a campaign draft:
 
-| Tool / Function     | Description                                                                                                                                                                                                                                                                                                              |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `list_segments`     | Lists the saved segments in your account, with names and basic metadata. You can filter by segment type or status. <br />For example: List all my past behavior segments.                                                                                                                                                |
-| `get_segment`       | Returns the details of one segment, including its definition, current size, reachability, and size trend. <br />For example: Show me the definition and size of the Lapsed Buyers segment.                                                                                                                               |
-| `resolve_audience`  | Converts a natural language audience description into a verified query and a readable summary that you can check before use. The tool does not save the audience.<br />For example: Build an audience of users who added an item to their cart in the last 7 days but did not purchase.                                  |
-| `estimate_audience` | Estimates the reach of an audience, showing the total matching users and the reachable users on each channel after opt-outs and Do Not Disturb (DND) are applied. The tool does not save the audience and does not support Live audiences. <br />For example: How many users does this audience reach on push and email? |
+| Tool / Function     | Description                                                                                                                                                                                                                                                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list_segments`     | Lists the saved segments in your account, with names and basic metadata. You can filter by segment type or status. <br />For example: List all my past behavior segments.                                                                                                                                                 |
+| `get_segment`       | Returns the details of one segment, including its definition, current size, reachability, and size trend. <br />For example: Show me the definition and size of the Lapsed Buyers segment.                                                                                                                                |
+| `resolve_audience`  | Converts a natural language audience description into a verified query and a readable summary that you can check before use. The tool does not save the audience.<br />For example: Build an audience of users who added an item to their cart in the last 7 days but did not purchase.                                   |
+| `estimate_audience` | Estimates the reach of an audience, showing the total matching users and the reachable users on each channel after opt-outs and Do Not Disturb (DND) are applied. The tool does not save the audience and does not support Live audiences. <br />For example, how many users does this audience reach via push and email? |
 
 # Campaigns
 
@@ -109,6 +109,13 @@ The following table lists the tools available to view and report on journeys con
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `list_journeys`      | Lists the journeys in your account, including names and statuses. You can filter by status, type, and date range. <br />For example: List all active journeys in my account.                                     |
 | `get_journey_report` | Returns the performance report for a single journey identified by its ID, including the overview and engagement metrics for each node. <br />For example: Show me the performance of the Welcome Series Journey. |
+
+# Promo
+
+| Tool / Function                 | Description                                                                                                                                                                                                             |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `loyalty_get_user_ledger`       | Current ledger snapshot of a given user and a wallet, with all ledger data points returned as of the current timestamp.<br />For example: What's the current points balance for user U1234 in the Rewards wallet?       |
+| `loyalty_get_user_transactions` | One user's transaction history for a given wallet, including their promised and expiring points.<br />For example: Show me the transaction history for user U1234 in the Rewards wallet, including any expiring points. |
 
 # Templates
 

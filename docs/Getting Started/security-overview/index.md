@@ -14,36 +14,36 @@ next:
 ---
 # Overview
 
-Protecting customer data is always a priority at CleverTap. Our success as a business relies on the security of customer data stored with us. We, as a company, use the CleverTap platform for user analytics and engagement.
+Protecting customer data is always a priority at CleverTap. Our success as a business relies on the security of customer data stored with us. As a company, we use the CleverTap platform for user analytics and engagement.
 
 > 📘 CleverTap Trust Portal
 >
 > Get access to CleverTap’s security posture, audit reports, policies and controls on our\
 >     [Trust Portal](https://security.clevertap.com/).
 
-This document highlights the security measures taken to ensure the privacy, and confidentiality of customer data.
+This document outlines the security measures in place to ensure the privacy and confidentiality of customer data.
 
 # Inflight Incoming Data Security
 
-All data collection endpoints support TLS 1.2 encryption protocols with SHA256 and the RSA signature algorithm. This allows devices with varied support to access our collection/incoming endpoints while providing the TLS 1.2 to devices that support it.
+All data collection endpoints support TLS 1.3 encryption protocols with SHA256 and the RSA signature algorithm. This allows devices with varied support to access our collection/incoming endpoints while providing TLS 1.3 to devices that support it.
 
-We maintain a small list of known URLs where we respond to HTTPS requests. All requests to unknown URLs or requests that do not match our expected data format are logged and silently dropped.
+We maintain a small list of known URLs that we respond to via HTTPS. All requests to unknown URLs or requests that do not match our expected data format are logged and silently dropped.
 
-The operation team reviews all dropped requests periodically.
+The operations team periodically reviews all dropped requests.
 
 # Dashboard Data Security
 
-The dashboard and API endpoints support TLS 1.2 encryption protocols with SHA256 and RSA signature algorithm. Outdated SSL protocols are not supported. We allow dashboard access through modern secure browsers. Developers are required to use updated libraries to access our API endpoints.
+The dashboard and API endpoints support TLS 1.3 encryption protocols with SHA256 and RSA signature algorithms. Outdated SSL protocols are not supported. We allow dashboard access through modern secure browsers. Developers are required to use updated libraries to access our API endpoints.
 
 # Incoming Request Logging
 
-All incoming requests are logged and stored on persistent storage for analysis and audit. Logs are purged periodically based on industry retention best practices.
+All incoming requests are logged and stored on persistent storage for analysis and audit. Logs are purged periodically in accordance with industry retention best practices.
 
 # Customer Data Security
 
-Customer data is stored in an encoded format optimized for performance rather than stored in a traditional file system or a database. Data is dispersed across a number of physical and logical volumes for redundancy and expedient access, thereby obfuscating it from tampering.
+Customer data is stored in an encoded format optimized for performance, rather than in a traditional file system or database. Data is distributed across multiple physical and logical volumes to provide redundancy and enable rapid access, thereby protecting it from tampering.
 
-Customers own all rights to their data and can choose to download it via an API or delete it from our systems. CleverTap provides role-based app­ level access control to customers to manage access to their own data.
+Customers own all rights to their data and can choose to download it via an API or delete it from our systems. CleverTap provides role-based, app-level access control for customers to manage access to their own data.
 
 CleverTap does not share or sell customer data.
 
@@ -53,15 +53,15 @@ CleverTap uses battle-tested, open-source software to power some parts of its ap
 
 # Data Center Security
 
-Amazon Web Services is our hosting provider. They maintain data­ centers that are fully compliant with a range of certifications that allow finance, healthcare, and government data to be stored in their data­centers. A complete list of compliance and more information along with certification is available at [https://aws.amazon.com/compliance/](https://aws.amazon.com/compliance/).
+Amazon Web Services is our hosting provider. They maintain data­ centers that are fully compliant with a range of certifications, allowing finance, healthcare, and government data to be stored in their data centers. A complete list of compliance and more information, along with certifications, is available at https\://aws.amazon.com/compliance/.
 
 Shared responsibility with Amazon means we focus on application and data security while they manage physical security.
 
 # Team
 
-At CleverTap, our engineering and IT teams are experienced and have the know-how of industry best practices on security. Before CleverTap, we built and run many heavy-traffic sites both on physical as well as virtual infrastructure. We bring many years of operational experience running secure and scalable services.
+At CleverTap, our engineering and IT teams are experienced and have the know-how of industry best practices in security. Before CleverTap, we built and ran many high-traffic sites on both physical and virtual infrastructure. We bring many years of operational experience running secure and scalable services.
 
-The security and confidentiality of your data are core to our success as a business and we will continue to be proactive, vigilant, and diligent in ensuring its safety.
+The security and confidentiality of your data are core to our business success, and we will remain proactive, vigilant, and diligent in safeguarding it.
 
 # Important Links
 
@@ -77,13 +77,13 @@ The security and confidentiality of your data are core to our success as a busin
 
 ### Q. What is TLS version 1.1, and why is it being deprecated? What are the potential implications for my users?
 
-A. TLS 1.0 and TLS 1.1 are out-of-date protocols that do not support modern cryptographic algorithms and can cause security vulnerabilities that attackers may exploit. From August 31, 2021, CleverTap will only support TLS version 1.2 and above as it provides enhanced security and improves handshake performance.
+A. TLS 1.0 and TLS 1.1 are out-of-date protocols that do not support modern cryptographic algorithms and can cause security vulnerabilities that attackers may exploit. Starting August 31, 2021, CleverTap will only support TLS version 1.3 or later, as it provides enhanced security and improved handshake performance.
 
-In general, most of the devices and web/application servers have already upgraded to the latest TLS 1.2, and do not support TLS 1.1 and below. As a CleverTap customer, you should have almost no visible impact. Based on our analysis, less than 1% of your users might still be on TLS 1.1, and their incoming data will not be accepted by our servers due to the upgrade.
+In general, most devices and web/application servers have already been upgraded to TLS 1.3 and do not support TLS 1.1 or earlier. As a CleverTap customer, you should have almost no visible impact. Based on our analysis, less than 1% of your users might still be on TLS 1.1, and their incoming data will not be accepted by our servers due to the upgrade.
 
 ### Q. What do I need to do at my end to be compliant with this change?
 
-A. You need to upgrade to TLS version 1.2 or higher if you have not already done it. It takes a few hours to a couple of days to implement these changes.
+A. You need to upgrade to TLS version 1.3 or higher if you have not already done so. It takes a few hours to a couple of days to implement these changes.
 
 ### Q. Whom can I contact if I have any questions?
 

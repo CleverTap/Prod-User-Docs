@@ -21,11 +21,11 @@ CleverTap’s NPS dashboard gives you a clear and comprehensive view of your cus
 <br />
 
 <Cards>
-  <Card title="NPS Stats" href="https://docs.clevertap.com/docs/nps-stats" icon="far fa-calculator">
+  <Card title="NPS Stats" href="https://docs.clevertap.com/update/docs/nps-stats" icon="far fa-calculator">
     View NPS Stats
   </Card>
 
-  <Card title="NPS Insights" href="https://docs.clevertap.com/docs/nps-insights" icon="far fa-microchip-ai">
+  <Card title="NPS Insights" href="https://docs.clevertap.com/update/docs/nps-insights" icon="far fa-microchip-ai">
     View AI Insights
   </Card>
 </Cards>

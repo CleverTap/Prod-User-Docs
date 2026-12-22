@@ -10,7 +10,7 @@ metadata:
 ---
 # Overview
 
-Loyalty Tiers allow you to segment users into hierarchical levels (Silver, Gold, Platinum) based on their engagement, spend, or custom-defined criteria. As users progress through tiers, they can unlock differentiated benefits, rewards, and experiences, driving higher retention, frequency, and lifetime value for your business.
+Loyalty Tiers allow you to segment users into hierarchical levels, also known as tiers (Silver, Gold, Platinum), based on their engagement, spend, or custom-defined criteria. As users progress through tiers, they can unblock differentiated benefits, rewards, and experiences, driving higher retention, frequency, and lifetime value for your business.
 
 Common examples of tiers include airline loyalty tiers (Silver, Gold, Platinum), e-commerce membership levels (Bronze, Silver, Gold), and so on. Loyalty Tiers work seamlessly with Rewards such as [Loyalty Wallets](doc:loyalty-wallets), [Coupons](doc:coupons), [Partner Vouchers](doc:partner-vouchers), and [Custom Rewards](doc:custom-rewards) within CleverTap Promotions.
 
@@ -40,5 +40,5 @@ Once published, CleverTap automatically manages all the following tier transitio
 
 * **Upgrades**: Users are upgraded in real time as soon as they meet the qualification criteria for a higher tier. CleverTap evaluates every qualifying event as it occurs and upgrades the user immediately when the threshold is reached.
 * **Renewals and Downgrades**: At the end of each tier's validity period, CleverTap runs a scheduled evaluation. If the user meets the criteria for their current tier, the tier is renewed. If not, the [Downgrade Outcome](doc:create-loyalty-tiers#downgrade-outcome) policy is applied.
-* **User Property Update**: CleverTap automatically updates a user property with the user's current tier name and tier ID whenever the user's tier status changes. You can use this property in campaign segmentation to target users based on their current tier without manual updates.
-* **Tier System Event**: CleverTap raises the _CT Tier Updated_ system event whenever a user's tier changes. For more information, refer to the _CT Tier Updated_ event under [System Events](doc:events#system-events).  You can use these events in Campaigns, Journeys, and Segments to trigger follow-up engagement.
+* **User Property Update**: CleverTap automatically updates the `ct_tier_level` user property with the ID of the user's current tier when the user enters a tier or when the tier is upgraded, downgraded, or renewed. A renewal in the same tier also updates the property. You can use this property across segments and campaigns to target users by their current tier without manual updates. You do not need to turn on a setting for this property. For more information, refer to [Reserved Custom User Properties for Promo Users](doc:user-profiles#reserved-custom-user-properties-for-promo-users).
+* **Tier System Events**: CleverTap raises the following non-billed system events on every tier status change. You can use these events in Campaigns, Journeys, and Segments to trigger follow-up engagement.

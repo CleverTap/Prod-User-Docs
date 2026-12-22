@@ -12,7 +12,7 @@ next:
 ---
 # Overview
 
-The loyalty wallet tracks all reward points that can be used for discounts, offers, and in-app purchases. Beyond earning and expiry rules, a wallet can optionally be configured with redemption settings, conditions, conversion rates, and points discount caps that are enforced when points are redeemed through the [Points Validation API](https://developer.clevertap.com/docs/points-validation-api). This document provides an overview of wallet creation and explains each configurable field, including redemption settings, with examples to help you set up your wallet accurately.
+The loyalty wallet tracks all reward points that can be used for discounts, offers, and in-app purchases. Beyond earning and expiry rules, a wallet can optionally be configured with redemption settings, conditions, conversion rates, and points discount caps that are enforced when points are redeemed through the [Points Validation API](https://staging.docs.dev.clevertap.net/docs/points-validation-api). This document provides an overview of wallet creation and explains each configurable field, including redemption settings, with examples to help you set up your wallet accurately.
 
 # Create Wallet
 
@@ -24,23 +24,42 @@ To create a wallet, perform the following steps:
 
 3. Click **Create Loyalty Wallet**. Wallet creation has the following parts:
    - [Wallet Basic](doc:create-loyalty-wallet#wallet-basic)
-   - [Points Redemption Setup](doc:create-loyalty-wallet#redemption-settings-optional)
+   - [Redemption Settings](doc:create-loyalty-wallet#redemption-settings-optional)
 
-## Wallet Setup
 
-Wallet Basic defines the core rules of your loyalty wallet: its name, the currency or points system it uses, when points expire, the order in which points are redeemed, and how point values are rounded.&#x20;
+<Image src="https://files.readme.io/04a9fc2fb30bc4cd87d28fd222f3b64e51af5a6ec457f075a967d5ccf799fab0-Create_Wallet.png" align="center" caption="Wallet Creation" border={true} />
+
+
+## Wallet Basic
+
+Wallet Basic defines the core rules of your loyalty wallet: its name, the currency or points system it uses, whether it updates user properties, when points expire, the order in which points are redeemed, and how point values are rounded.&#x20;
 
 Enter the following details:
 
-
-<Image src="https://files.readme.io/9c9dd26ccfaa5bcd157f9b415233bf57e394528dbd1f71fb0fee9980637e6248-Create_Wallet.png" align="center" caption="Wallet Basic Details" border={true} />
-
+<Image src="https://files.readme.io/343df62acd7d39c4d52250298e550066bcd095e86f48ce06dc82dbd5dff970ce-Create_Loyalty_Wallet.png" align="center" caption="Wallet Basic Details" border={true} />
 
 1. Enter a unique name for the loyalty wallet. For example, _CleverTap Coins_. Once created, the wallet name cannot be changed.
 
 2. Enter the applicable currency or points system for the wallet's loyalty points. For example, _Coins_.
 
-3. Define the points expiry rule for points issued through the wallet. You can select the expiry type from the following options:
+3. Under **User Property**, set **Update user property** to **Yes** or **No**. **No** is selected by default.
+
+   - **Yes**: CleverTap writes the wallet's data points, such as active points and points expiring soon, to each user's profile in the `ct_loyalty_ledger` user property. You can then use these data points in segments, campaigns, and journeys.
+   - **No**: CleverTap does not write this wallet's data points to user profiles.
+
+   For more information, refer to [User Property Updates with Promotions Data](doc:user-property-updates-promotions-data) and [Reserved Custom User Properties for Promotions](doc:user-profiles#reserved-custom-user-property-for-promotions)​.
+
+   <Callout icon="far fa-circle-info" theme="info">
+     #### Update User Property Setting
+
+     Updating User Property for Loyalty Wallets feature is currently available in Private Beta. To access it, contact your Customer Success Manager.
+
+     You can set **Update user property** only if it is enabled for your account. You can enable this option when you are create the wallet. You cannot change it from the dashboard afterward. To request a change, contact your Customer Success Manager.
+
+     You can set **Update user property** to **Yes** for a maximum of three wallets per account.&#x20;
+   </Callout>
+
+4. Define the points expiry rule for points issued through the wallet. You can select the expiry type from the following options:
    - **Never**: Points will never expire.
    - **After**: Points expire after a specific duration. You can specify the number of days, months, or years after which points must expire.
    - **After X Calendar Years**: Points expire at the end of the Xth calendar year following issuance. For more information on how points expiry is calculated, refer to [Points Expiry Calculation](doc:create-loyalty-wallet#points-expiry-calculations).
@@ -50,11 +69,11 @@ Enter the following details:
        The expiry rule can only be set once at the time of wallet creation and cannot be changed later. If no expiry rule is set, points never expire.
      </Callout>
 
-4. **Define Rounding Rules**: Determine how point values are rounded when calculated. You can round point values to 0, 1, 2, or 3 decimal places. Select from the following rounding types:
-   - **Round up**: Rounds the value up to the nearest specified decimal place when the next digit is 5 or greater. For example, if the calculated points are 30.2789 and rounding is set to 2 decimal places, the third decimal digit (8) is greater than 5, so the points credited will be 30.28.
+5. **Define Rounding Rules**: Determine how point values are rounded when calculated. You can round point values to 0, 1, 2, or 3 decimal places. Select from the following rounding types:
+   - **Round up**: Rounds the value up to the nearest specified decimal place when the next digit is 5 or greater. For example, if the calculated points are 30.2789 and rounding is set to 2 decimal places, the third decimal place (8) is greater than 5, so the credited points will be 30.28.
    - **Round down**: Rounds the value down to the nearest specified decimal place, discarding any digits beyond the specified limit. For example, if the calculated points are 12.783 and rounding is set to 2 decimal places, the points credited will be 12.78.
 
-5. **Define Point Consumption Strategy**: Select how points are redeemed from the user wallet. This setting applies to all future redemption events for this wallet. Select from the following two strategies:
+6. **Define Point Consumption Strategy**: Select how points are redeemed from the user wallet. This setting applies to all future redemption events for this wallet. Select from the following two strategies:
 
    - **Points with earliest expiry are consumed first**: Select this expiry option when you want the points with the earliest expiry date to be consumed first during redemption, regardless of when the points were issued.
    - **Points with earliest issuance are consumed first**: Select this expiry option when you want the points with the earliest issuance date to be consumed first during redemption, regardless of expiry date.
@@ -68,9 +87,9 @@ Enter the following details:
 
    For a detailed explanation of how each strategy works across different redemption scenarios, refer to [Point Consumption Strategies](doc:create-loyalty-wallet#point-consumption-strategies).
 
-6. Click **Next** to continue to _Redemption Settings_.
+7. Click **Next** to continue to _Redemption Settings_.
 
-## Points Redemption Setup (Optional)
+## Redemption Settings (Optional)
 
 <Callout icon="📘" theme="info">
   #### Private Beta
@@ -83,7 +102,7 @@ Redemption Settings define the rules that a customer's points must meet before t
 - **For existing wallets:** No redemption rule is saved by default. You must explicitly edit the wallet to configure and save the settings.
 - **For new wallets:** You can save without configuring this step; unedited fields fall back to default values, and no redemption rule is active until you enable it.
 
-If the use case is a direct redemption, such as buying a reward with points, you do not require these settings. Debit the points directly with the [Debit/Credit Wallet API](https://developer.clevertap.com/docs/debitcredit-wallet).
+If the use case is a direct redemption, such as buying a reward with points, you do not require these settings. Debit the points directly with the [Debit/Credit Wallet API](https://staging.docs.dev.clevertap.net/docs/debitcredit-wallet).
 
 Redemption Settings let you define the points redemption rules in CleverTap instead of building them in your application. When a redemption request is validated, CleverTap checks it against these rules and calculates the points discount. You do not need to build or maintain this calculation.
 
@@ -92,7 +111,7 @@ You can also use Redemption Settings to encourage higher order values. For examp
 To configure the settings, enter the following details:
 
 
-<Image src="https://files.readme.io/b47975dea60410116013826b8cbc6b15a92df15276c1e7d5f5b8c4e7423320a9-Points_Redemtion_Setup.png" align="center" caption="Points Redemption Setup" border={true} />
+<Image src="https://files.readme.io/64ba7c52f1854c126f2c1ec9e928349a935e8aa87c0554009e02cb9179463ae3-Redemption_Settings.png" align="center" caption="Redemption Settings" border={true} />
 
 
 1. Under Redemption Conditions, set the order requirements, product requirements, and minimum active points. For more information, refer to [Setting Up Redemption Eligibility Criteria](doc:create-loyalty-wallet#redemption-eligibility-criteria)​.
@@ -139,7 +158,7 @@ If the property you need is not in the list, create a custom property:
 
 The property appears under **Custom properties**, and you can use it in any condition or override. A property, created from an order condition, applies to the cart. A property, created from a product condition, applies to items in the cart. A custom item attribute is saved at the account level, so they are available across wallets. The data type of the property cannot be changed after it is created.
 
-To validate a redemption against a custom property, send the key in the `metadata` object of the [Points Validation API](https://developer.clevertap.com/docs/points-validation-api) request in `order.metadata` for order properties and, `items[].metadata` for item attributes.&#x20;
+To validate a redemption against a custom property, send the key in the `metadata` object of the [Points Validation API](doc:points-validation-api) request in `order.metadata` for order properties and, `items[].metadata` for item attributes.&#x20;
 
 **Example 1**
 
@@ -202,7 +221,7 @@ To add the conditional ratios, perform the following steps:
    - Combine multiple conditions with **AND** or **OR**.
      You can add **multiple overrides**; they are evaluated in rank order. The first override whose conditions fully match is used, and evaluation stops.
      <Callout icon="📘" theme="info">
-       #### Validation
+       ### Validation
 
        All ratio values (default + overrides) must be unique. CleverTap rejects duplicate ratios with the error.
      </Callout>
@@ -393,7 +412,5 @@ Rate: `1 point = 0.01 USD`. Order value: $10.00. Points requested: 1,200.
 - Points to debit: 10.00 ÷ 0.01 = **1,000**
 
 If the points discount limit is Flat, $5, the calculated discount of 12.00 exceeds the limit, so the request is rejected. The maximum points allowed are 5.00 ÷ 0.01 = **500**.
-
-<br />
 
 <br />

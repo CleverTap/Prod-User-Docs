@@ -1,6 +1,6 @@
 ---
-title: Black Friday Sale 2026
-excerpt: Learn more about the CleverTap Black Friday Sale 2026
+title: New Year Sale 2027
+excerpt: Learn more about the CleverTap New Year Sale 2027
 deprecated: false
 hidden: true
 metadata:
@@ -10,24 +10,24 @@ metadata:
 
 # Overview
 
-The CleverTap Black Friday Sale 2026 gives new customers a choice of two discounts on the CleverTap Core plan. This document explains both offers and their terms and conditions.
+The CleverTap New Year Sale 2027 gives new customers a choice of two discounts on the CleverTap Core plan. This document explains both offers and their terms and conditions.
 
 # Offers
 
-When you sign up for the CleverTap Core plan through a Black Friday Sale link, you can choose one of the following two offers:
+When you sign up for the CleverTap Core plan through a New Year Sale link, you can choose one of the following two offers:
 
 | Offer   | Discount | Discount period                                  |
 | ------- | -------- | ------------------------------------------------ |
 | Offer 1 | 75% off  | 12 months, starting after your 30-day free trial |
 | Offer 2 | 50% off  | 6 months, starting after your 30-day free trial  |
 
-You choose an offer by using its signup link. The offer is applied to your subscription automatically when your account is created, so you do not need to enter a coupon code.
+You choose an offer by using its sign-up link. The offer is applied to your subscription automatically when your account is created, so you do not need to enter a coupon code.
 
 ## Terms and Conditions
 
-The following are the terms and conditions to avail the Black Friday Sale 2026 offer:
+The following are the terms and conditions to avail the New Year Sale 2027 offer:
 
-- The sale runs from November 1, 2026, to November 30, 2026.
+- The sale runs from December 21, 2026, to January 17, 2027.
 - The offers are available only to new CleverTap customers.
 - The offers apply to all monthly active user (MAU) tiers on the CleverTap Core plan monthly subscription.
 - You can choose only one offer. These two offers cannot be combined.
@@ -36,11 +36,11 @@ The following are the terms and conditions to avail the Black Friday Sale 2026 o
 - The discount starts after your 30-day free trial ends.
 - When the discount period ends, your subscription continues at the full CleverTap Core plan price.
 - Taxes apply in addition to the discounted amount.
-- The offers apply only when you sign up through a Black Friday Sale signup link. Signups made after the sale ends do not receive the discount.
+- The offers apply only when you sign up through a New Year Sale signup link. Signups made after the sale ends do not receive the discount.
 
 # FAQs
 
-The following are the frequently asked questions you may have regarding the CleverTap Black Friday Sale 2026:
+The following are the frequently asked questions you may have regarding the CleverTap New Year Sale 2027:
 
 ### Q. How does the discount appear in your account?
 
@@ -54,7 +54,7 @@ Choose the offer that suits your plan. Offer 1 gives a higher discount (75%) for
 
 ### Q. Can I get the offers if I am an existing customer?
 
-No. The Black Friday Sale 2026 offers are available to new customers only.
+No. The New Year Sale 2027 offers are available to new customers only.
 
 ### Q. Can I use the offer with another coupon or credit?
 

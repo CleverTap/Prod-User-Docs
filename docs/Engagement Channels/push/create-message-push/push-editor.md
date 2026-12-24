@@ -150,12 +150,6 @@ The image generated is in 3:2 ratio.
 
 The Icons template is a sticky push notification with a maximum of five icons with text that helps users go directly to the functionality of their choice with a button click.
 
-<Callout icon="📘" theme="info">
-  ### Private Beta
-
-  This feature is released in Private Beta. For more information about this feature, contact your Customer Success Manager or CleverTap Support.
-</Callout>
-
 The library does not notify if at least three icons are not retrieved. The details of each CTA are captured in the _Notification Clicked_ event within the property `wzrk_c2a`. If the user clicks on any notification area except the five icons, an activity intent is launched by default.
 
 

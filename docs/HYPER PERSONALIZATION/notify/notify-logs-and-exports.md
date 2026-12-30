@@ -89,7 +89,7 @@ Use the _Filters_ panel to narrow results by the following:
 
 # Log Exports
 
-<br />The Notify page has two tabs: _List&#x20;_&#x61;nd _Log export._
+The Notify page has two tabs: _List&#x20;_&#x61;nd _Log export._
 
 - **List**: Displays all your Notify campaigns with their name, Notify ID, channel, status, start date, and creator. Use this tab to view, manage, and filter your campaigns. You can also select one or more campaigns from this tab to create a log export.
 

@@ -1,6 +1,6 @@
 ---
 title: SendGrid
-excerpt: ''
+excerpt: CleverTap supports sending emails through SendGrid.
 deprecated: false
 hidden: true
 metadata:
@@ -10,8 +10,6 @@ metadata:
 next:
   description: ''
 ---
-CleverTap supports sending emails through SendGrid. 
-
 # Integrate SendGrid with CleverTap
 
 1. In the dashboard, navigate to Settings > Engage > Channels > Email. 
